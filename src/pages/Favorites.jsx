@@ -1,18 +1,28 @@
+import "../css/Favorites.css"
+import { useMovieContext } from "../contexts/MovieContext"
 import MovieCard from "../Components/MovieCard"
 
-function Home() {
-    const movies = [
-        {id: 1, title: "John Wick", release_date: "2020" },
-        {id: 2, title: "Terminator", release_date: "1999" },
-        {id: 3, title: "The Matrix", release_date: "2007" },
-        {id: 4, title: "Wolf of the Wall Street", release_date: "2012" },
-    ]
+function Favorites() {
+    const { favorites } = useMovieContext();
 
-    return <div className="home">
-        <div className="movies-grid">
-            {movies.map(movie => (
-            <MovieCard movie={movie} key={movie.id}/>
-            ))}
+    if (favorites.length > 0) {         // ✅ check length
+        return (                         // ✅ JSX on same line as return
+            <div>
+                <h2>Your Favorites</h2>
+                <div className="movies-grid">
+                    {favorites.map(movie => (
+                        <MovieCard movie={movie} key={movie.id}/>
+                    ))}
+                </div>
+            </div>
+        )
+    }
+
+    return (
+        <div className="favourites-empty">
+            <h2>No Favourites Movies Yet</h2>
+            <p>Start adding movies to your favourites and they will appear here.</p>
         </div>
-    </div>
+    )
 }
+export default Favorites
